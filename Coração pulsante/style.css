@@ -1,0 +1,55 @@
+
+body {
+            display: flex; /* Usando flexbox para centralizar o conteúdo */
+            justify-content: center; /* Centraliza horizontalmente */
+            align-items: center; /* Centraliza verticalmente */
+            height: 100vh; /* Altura da viewport */
+            background-color: #eea7c4;
+        }
+
+        .heart {
+            position: relative; /* Permite que os pseudo-elementos sejam posicionados em relação a este elemento */
+            width: 100px; /* Largura do coração */
+            height: 100px; /* Altura do coração */
+            background-color: #f05689;
+            transform: rotate(-45deg); /* Rotaciona o coração para formar a forma correta */
+            animation: moveAndGrow 2s ease-in-out infinite; /* Aplica a animação ao coração */
+        }
+        /* Pseudo-elemento para a parte 
+        superior esquerda do coração */
+        .heart::before,
+        /* Pseudo-elemento para a parte 
+        superior direita do coração */
+        .heart::after {
+            content: ''; /* Necessário para criar um pseudo-elemento */
+            position: absolute; /* Permite posicionar os elementos em relação ao coração */
+            width: 100px; /* Largura das metades do coração */
+            height: 100px; /* Altura das metades do coração */
+            background-color: #f05689;
+            border-radius: 50%;
+        }
+
+        /* Estilo para a parte superior esquerda do coração */
+        .heart::before {
+            top: -50px; /* Posiciona acima do coração */
+            left: 0; /* Alinha à esquerda do coração */
+        }
+
+         /* Estilo para a parte superior direita do coração */
+        .heart::after {
+            left: 50px; /* Posiciona à direita do coração */
+            top: 0; /* Alinha ao topo do coração */
+        }
+
+        /* Definição da animação */
+        @keyframes moveAndGrow {
+            0% {
+                transform: rotate(-45deg) translateX(0) scale(1); /* Posição inicial */
+            }
+            50% {
+                transform: rotate(-45deg) translateX(100px) scale(1.5); /* Posição e tamanho no meio da animação */
+            }
+            100% {
+                transform: rotate(-45deg) translateX(0) scale(1); /* Retorna à posição inicial */
+            }
+        }
